@@ -8,15 +8,31 @@ rooms = {
     "Cellar": {"west": "Bedroom"},
 }
 
+# Set the player's starting room.
+current_room = "Great Hall"
 
-# TODO: Set the player's starting room for the simplified prototype.
+# Loop until the player enters 'exit'
+while current_room != "exit":
+    print(f"\nYou are in the {current_room}.")
+    command = (
+        input("Enter a command (e.g., 'go south' or 'exit'): ").strip().lower()
+    )
 
-# TODO: Create the gameplay loop required by the milestone.
-# Within the loop, complete the required behavior in small steps:
-#   1. Display the current room.
-#   2. Prompt for a movement command or "exit".
-#   3. Branch for a valid move, exit, or invalid input.
-#   4. Update the room only after a valid movement command.
-#   5. Continue until the required exit condition is reached.
-
-# TODO: Run and debug all milestone cases in prototype/README.md.
+    if command == "exit":
+        current_room = "exit"
+        print("Exiting the game. Goodbye!")
+    elif command.startswith("go "):
+        parts = command.split()
+        if len(parts) == 2 and parts[1] in rooms[current_room]:
+            current_room = rooms[current_room][parts[1]]
+            print(f"You moved to the {current_room}.")
+        elif len(parts) == 2:
+            print(f"You can't go {parts[1]} from the {current_room}.")
+        else:
+            print(
+                "Invalid move command. Please enter a valid movement command or 'exit'."
+            )
+    else:
+        print(
+            "Invalid command. Enter a direction to move (e.g., 'go north') or 'exit'."
+        )
