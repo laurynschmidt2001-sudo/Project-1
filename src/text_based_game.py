@@ -1,44 +1,109 @@
 """Project Two starter for the student's text-based adventure game."""
 
-# TODO: Add the full-name comment required by Project Two directions.
+# Lauryn Schmidt 12 December 2026
 
 
 def show_instructions():
-    """Display the game objective and available commands."""
-    # TODO: Print instructions that match your game and commands.
-    pass
+    """Print the main menu and available commands."""
+    print("Mouse Escape Text Adventure Game")
+    print("Collect all 6 items to distract Mr. Kitty, or get caught and lose!")
+    print("Move commands: go south, go north, go east, go west")
+    print("Add to Inventory: get 'item name'")
 
 
 def show_status(current_room, inventory, rooms):
-    """Display the player's current game status."""
-    # TODO: Show the current room.
-    # TODO: Show the current inventory.
-    # TODO: Show the current-room item when one is available.
-    pass
+    """Display the player's current room, inventory, and item in the room."""
+    print(f"\nYou are in the {current_room}")
+    print(f"Inventory: {inventory}")
+
+    # Display the item in the current room if one is present
+    if "item" in rooms[current_room]:
+        print(f"You see a {rooms[current_room]['item']}")
+
+    print("----------------------")
 
 
 def main():
-    """Run the main gameplay loop."""
-    # TODO: Create the full room/item dictionary from your Project One map.
+    """Run the main gameplay loop for Mouse Escape."""
+    rooms = {
+        "Mousehole": {"East": "Kitchen", "South": "Livingroom"},
+        "Kitchen": {
+            "West": "Mousehole",
+            "South": "Hallway",
+            "East": "Sunroom",
+            "item": "Yarn Ball",
+        },
+        "Livingroom": {
+            "North": "Mousehole",
+            "East": "Hallway",
+            "South": "Office",
+            "item": "Laser Pointer",
+        },
+        "Hallway": {
+            "North": "Kitchen",
+            "West": "Livingroom",
+            "East": "Bedroom",
+            "South": "Bathroom",
+            "item": "Bell",
+        },
+        "Bedroom": {"West": "Hallway", "North": "Sunroom", "item": "Catnip"},
+        "Bathroom": {"West": "Office", "North": "Hallway", "item": "Scrunchie"},
+        "Office": {
+            "East": "Bathroom",
+            "North": "Livingroom",
+            "item": "Feather Wand",
+        },
+        "Sunroom": {
+            "South": "Bedroom",
+            "West": "Kitchen",
+            "villain": "Mr. Kitty",
+        },
+    }
 
-    # TODO: Set the player's starting room.
+    current_room = "Mousehole"
+    inventory = []
+    show_instructions()
 
-    # TODO: Create the player's inventory.
+    while current_room != "Sunroom":
+        show_status(current_room, inventory, rooms)
+        command = input("Enter your move: ").strip()
 
-    # TODO: Call the instruction function at the appropriate time.
+        # Handle movement commands
+        if command.lower().startswith("go "):
+            direction = command[3:].strip().title()
+            if direction in rooms[current_room]:
+                current_room = rooms[current_room][direction]
+            else:
+                print("You can't go that way!")
 
-    # TODO: Create the gameplay loop.
-    # Within the loop:
-    #   - Show player status.
-    #   - Prompt for the player's next command.
-    #   - Handle valid movement commands.
-    #   - Handle valid get-item commands.
-    #   - Validate invalid commands.
-    #   - Update room/inventory state when appropriate.
-    #   - Detect and display the required winning outcome.
-    #   - Detect and display the required losing outcome.
-    #   - End the loop when the player has won or lost.
-    pass
+        # Handle item collection commands
+        elif command.lower().startswith("get "):
+            item_name = command[4:].strip().title()
+            if (
+                "item" in rooms[current_room]
+                and rooms[current_room]["item"] == item_name
+            ):
+                inventory.append(item_name)
+                del rooms[current_room]["item"]
+                print(f"{item_name} retrieved!")
+            else:
+                print(f"Can't get {item_name}!")
+
+        # Handle invalid commands
+        else:
+            print("Invalid command! Try 'go north' or 'get Yarn Ball'.")
+
+    # End-of-game win/loss check upon entering the Sunroom
+    if len(inventory) == 6:
+        print(
+            "You sneak in the Sunroom with all 6 items and distract Mr. Kitty!"
+        )
+        print("You slip outside to freedom! YOU WIN!")
+        print("Thanks for playing Mouse Escape!")
+    else:
+        print("Mr. Kitty spots you before you have all 6 items... NOM NOM!")
+        print("GAME OVER!")
+        print("Thanks for playing Mouse Escape!")
 
 
 if __name__ == "__main__":
